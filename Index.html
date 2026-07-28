@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Financial Product Deduction</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#4F46E5,#7C3AED);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.container{
+background:#fff;
+max-width:900px;
+width:100%;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 20px 40px rgba(0,0,0,.2);
+}
+
+.header{
+background:linear-gradient(135deg,#2563EB,#7C3AED);
+color:white;
+padding:35px;
+text-align:center;
+}
+
+.header h1{
+font-size:34px;
+}
+
+.header p{
+margin-top:10px;
+opacity:.9;
+}
+
+.content{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px;
+padding:35px;
+}
+
+.box{
+background:#F8FAFC;
+padding:25px;
+border-radius:15px;
+}
+
+label{
+font-weight:600;
+display:block;
+margin-top:15px;
+}
+
+input{
+width:100%;
+padding:12px;
+margin-top:8px;
+border:1px solid #ddd;
+border-radius:10px;
+font-size:16px;
+}
+
+button{
+width:100%;
+padding:15px;
+margin-top:25px;
+background:#4F46E5;
+color:white;
+font-size:18px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#312E81;
+transform:translateY(-2px);
+}
+
+.result{
+text-align:center;
+}
+
+.card{
+background:#EEF2FF;
+padding:20px;
+border-radius:15px;
+margin-top:20px;
+}
+
+.card h2{
+color:#4F46E5;
+margin-bottom:15px;
+}
+
+.value{
+font-size:30px;
+font-weight:bold;
+color:#16A34A;
+}
+
+.footer{
+padding:15px;
+text-align:center;
+background:#F1F5F9;
+color:#666;
+}
+
+@media(max-width:768px){
+
+.content{
+grid-template-columns:1fr;
+}
+
+.header h1{
+font-size:28px;
+}
+
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+<h1>Financial Product Deduction System</h1>
+<p>Simple Income & Deduction Calculator</p>
+</div>
+
+<div class="content">
+
+<div class="box">
+
+<label>Annual Income ($)</label>
+<input type="number" id="income" placeholder="Enter Annual Income">
+
+<label>Investment ($)</label>
+<input type="number" id="investment" placeholder="Enter Investment">
+
+<label>Other Deductions ($)</label>
+<input type="number" id="deduction" placeholder="Enter Deductions">
+
+<button onclick="calculate()">
+Calculate
+</button>
+
+</div>
+
+<div class="box result">
+
+<h2>Summary</h2>
+
+<div class="card">
+<p>Taxable Income</p>
+<div class="value" id="taxable">$0</div>
+</div>
+
+<div class="card">
+<p>Total Deduction</p>
+<div class="value" id="total">$0</div>
+</div>
+
+<div class="card">
+<p>Estimated Savings</p>
+<div class="value" id="saving">$0</div>
+</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+Designed by Komalpreet Kaur © 2026
+</div>
+
+</div>
+
+<script>
+
+function calculate(){
+
+let income=parseFloat(document.getElementById("income").value)||0;
+
+let investment=parseFloat(document.getElementById("investment").value)||0;
+
+let deduction=parseFloat(document.getElementById("deduction").value)||0;
+
+let total=investment+deduction;
+
+let taxable=income-total;
+
+if(taxable<0)
+taxable=0;
+
+let saving=total*0.20;
+
+document.getElementById("taxable").innerHTML="$"+taxable.toLocaleString();
+
+document.getElementById("total").innerHTML="$"+total.toLocaleString();
+
+document.getElementById("saving").innerHTML="$"+saving.toLocaleString();
+
+}
+
+</script>
+
+</body>
+  </html>
